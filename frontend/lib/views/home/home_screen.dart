@@ -3,8 +3,10 @@ import 'package:get/get.dart';
 import '../../controllers/car_controller.dart';
 import '../../controllers/auth_controller.dart';
 import '../../models/car_model.dart';
+import '../components/app_drawer.dart';
 
 class HomeScreen extends StatelessWidget {
+
   final CarController _carController = Get.put(CarController());
   final AuthController _authController = Get.find<AuthController>();
 
@@ -20,58 +22,10 @@ class HomeScreen extends StatelessWidget {
         foregroundColor: Colors.black,
         elevation: 0,
       ),
-      drawer: Drawer(
-        child: Obx(() => Column(
-          children: [
-            DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue.shade900),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.car_rental, color: Colors.white, size: 50),
-                    const SizedBox(height: 10),
-                    Text(
-                      _authController.user.value?.name ?? 'User',
-                      style: const TextStyle(color: Colors.white, fontSize: 18),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.home),
-              title: const Text('Home'),
-              onTap: () => Get.back(),
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: const Text('My Bookings'),
-              onTap: () {
-                Get.back();
-                Get.toNamed('/my-bookings');
-              },
-            ),
-            if (_authController.isAdmin)
-              ListTile(
-                leading: const Icon(Icons.admin_panel_settings),
-                title: const Text('Admin Dashboard'),
-                onTap: () {
-                  Get.back();
-                  Get.toNamed('/admin');
-                },
-              ),
-            const Spacer(),
-            ListTile(
-              leading: const Icon(Icons.logout, color: Colors.red),
-              title: const Text('Logout', style: TextStyle(color: Colors.red)),
-              onTap: () => _authController.logout(),
-            ),
-            const SizedBox(height: 20),
-          ],
-        )),
-      ),
+      drawer: const AppDrawer(),
       body: Obx(() {
+
+
         if (_carController.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }

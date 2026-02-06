@@ -7,10 +7,16 @@ import '../../controllers/car_controller.dart';
 import '../../controllers/booking_controller.dart';
 import '../../controllers/user_management_controller.dart';
 
+import 'components/report_summary_widget.dart';
+import '../../controllers/report_controller.dart';
+import '../components/app_drawer.dart';
+
 class AdminDashboard extends StatelessWidget {
+
   final CarController _carController = Get.put(CarController());
   final BookingController _bookingController = Get.put(BookingController());
   final UserManagementController _userController = Get.put(UserManagementController());
+  final ReportController _reportController = Get.put(ReportController());
 
   AdminDashboard({super.key});
 
@@ -18,8 +24,9 @@ class AdminDashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     _bookingController.fetchAllBookings();
     _userController.fetchAllUsers();
+    _reportController.fetchSummaryReport();
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Admin Dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -30,19 +37,24 @@ class AdminDashboard extends StatelessWidget {
               Tab(icon: Icon(Icons.directions_car), text: 'Cars'),
               Tab(icon: Icon(Icons.book), text: 'Bookings'),
               Tab(icon: Icon(Icons.people), text: 'Users'),
+              Tab(icon: Icon(Icons.analytics), text: 'Reports'),
             ],
           ),
         ),
+        drawer: const AppDrawer(),
         body: Container(
+
           color: Colors.grey[100],
           child: TabBarView(
             children: [
               _buildCarList(),
               _buildBookingList(),
               _buildUserList(),
+              ReportSummaryWidget(),
             ],
           ),
         ),
+
         floatingActionButton: FloatingActionButton(
           onPressed: () => _showAddCarDialog(context),
           child: const Icon(Icons.add),

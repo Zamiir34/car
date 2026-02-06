@@ -8,8 +8,12 @@ import 'views/home/home_screen.dart';
 import 'views/home/car_detail_screen.dart';
 import 'views/home/my_bookings_screen.dart';
 import 'views/admin/admin_dashboard.dart';
+import 'views/profile/profile_screen.dart';
+import 'views/main_navigation.dart';
 
 void main() {
+
+
   WidgetsFlutterBinding.ensureInitialized();
   Get.put(AuthController());
   runApp(const MyApp());
@@ -32,11 +36,14 @@ class MyApp extends StatelessWidget {
       getPages: [
         GetPage(name: '/login', page: () => LoginScreen()),
         GetPage(name: '/register', page: () => RegisterScreen()),
-        GetPage(name: '/home', page: () => HomeScreen(), transition: Transition.fadeIn),
+        GetPage(name: '/home', page: () => const MainNavigation(), transition: Transition.fadeIn),
+
         GetPage(name: '/car-details', page: () => const CarDetailScreen(), transition: Transition.rightToLeft),
         GetPage(name: '/my-bookings', page: () => MyBookingsScreen(), transition: Transition.downToUp),
         GetPage(name: '/admin', page: () => AdminDashboard(), transition: Transition.cupertino),
+        GetPage(name: '/profile', page: () => const ProfileScreen(), transition: Transition.rightToLeft),
       ],
+
     );
   }
 }

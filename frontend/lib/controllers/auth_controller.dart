@@ -52,7 +52,43 @@ class AuthController extends GetxController {
     }
   }
 
+  Future<bool> updateProfile({required String name, required String email, String? password}) async {
+    try {
+      isLoading.value = true;
+      final Map<String, dynamic> data = {
+        'name': name,
+        'email': email,
+      };
+      if (password != null && password.isNotEmpty) {
+        data['password'] = password;
+      }
+
+      final response = await _apiService.put('/users/profile', data);
+
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        user.value = UserModel.fromJson(responseData);
+        await _storage.write(key: 'user', value: jsonEncode(user.value!.toJson()));
+        if (responseData['token'] != null) {
+          await _storage.write(key: 'token', value: responseData['token']);
+        }
+        Get.snackbar('Success', 'Profile updated successfully');
+        return true;
+      } else {
+        final errorData = jsonDecode(response.body);
+        Get.snackbar('Error', errorData['message'] ?? 'Failed to update profile');
+        return false;
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Something went wrong');
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<bool> register(String name, String email, String password) async {
+
     try {
       isLoading.value = true;
       final response = await _apiService.post('/users/register', {

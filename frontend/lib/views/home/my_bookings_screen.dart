@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../controllers/booking_controller.dart';
+import '../components/app_drawer.dart';
 
 class MyBookingsScreen extends StatelessWidget {
+
   final BookingController _bookingController = Get.put(BookingController());
 
   MyBookingsScreen({super.key});
@@ -17,7 +19,9 @@ class MyBookingsScreen extends StatelessWidget {
         title: const Text('My Bookings'),
         elevation: 0,
       ),
+      drawer: const AppDrawer(),
       body: Obx(() {
+
         if (_bookingController.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }

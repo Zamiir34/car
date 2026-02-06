@@ -17,6 +17,8 @@ app.use(express.json());
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/cars', require('./routes/carRoutes'));
 app.use('/api/bookings', require('./routes/bookingRoutes'));
+app.use('/api/reports', require('./routes/reportRoutes'));
+
 
 app.get('/', (req, res) => {
     res.send('Car Rental API is running...');
