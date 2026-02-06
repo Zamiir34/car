@@ -19,13 +19,13 @@ class CarModel {
 
   factory CarModel.fromJson(Map<String, dynamic> json) {
     return CarModel(
-      id: json['_id'],
-      name: json['name'],
-      brand: json['brand'],
-      model: json['model'],
-      pricePerDay: (json['pricePerDay'] as num).toDouble(),
-      availabilityStatus: json['availabilityStatus'],
-      imageUrl: json['imageUrl'],
+      id: json['_id'] ?? '',
+      name: json['name'] ?? 'Unknown Car',
+      brand: json['brand'] ?? '',
+      model: json['model'] ?? '',
+      pricePerDay: (json['pricePerDay'] as num?)?.toDouble() ?? 0.0,
+      availabilityStatus: json['availabilityStatus'] ?? 'unknown',
+      imageUrl: json['imageUrl'] ?? '',
     );
   }
 

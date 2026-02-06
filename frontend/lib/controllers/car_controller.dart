@@ -48,6 +48,23 @@ class CarController extends GetxController {
     }
   }
 
+  Future<bool> updateCar(String id, Map<String, dynamic> carData) async {
+    try {
+      isLoading.value = true;
+      final response = await _apiService.put('/cars/$id', carData);
+      if (response.statusCode == 200) {
+        fetchCars();
+        return true;
+      }
+      return false;
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to update car');
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<bool> deleteCar(String id) async {
     try {
       final response = await _apiService.delete('/cars/$id');

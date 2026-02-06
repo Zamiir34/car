@@ -9,6 +9,7 @@ class BookingModel {
   final DateTime endDate;
   final double totalPrice;
   final String status;
+  final DateTime createdAt;
 
   BookingModel({
     required this.id,
@@ -18,6 +19,7 @@ class BookingModel {
     required this.endDate,
     required this.totalPrice,
     required this.status,
+    required this.createdAt,
   });
 
   factory BookingModel.fromJson(Map<String, dynamic> json) {
@@ -33,6 +35,9 @@ class BookingModel {
       endDate: DateTime.parse(json['endDate']),
       totalPrice: (json['totalPrice'] as num).toDouble(),
       status: json['status'],
+      createdAt: json['createdAt'] != null 
+          ? DateTime.parse(json['createdAt']) 
+          : DateTime.now(),
     );
   }
 }

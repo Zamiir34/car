@@ -33,7 +33,8 @@ class AuthController extends GetxController {
       });
 
       if (response.statusCode == 200) {
-        final data = jsonDecode(response.statusCode == 200 ? response.body : '{}');
+        final data = jsonDecode(response.body);
+        print('Login Success Data: $data'); // Debug log
         user.value = UserModel.fromJson(data);
         await _storage.write(key: 'token', value: user.value!.token);
         await _storage.write(key: 'user', value: jsonEncode(user.value!.toJson()));

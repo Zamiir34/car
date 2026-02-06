@@ -57,7 +57,7 @@ exports.getMyBookings = async (req, res, next) => {
 // @access  Private/Admin
 exports.getBookings = async (req, res, next) => {
     try {
-        const bookings = await Booking.find({}).populate('user', 'id name email').populate('car');
+        const bookings = await Booking.find({}).populate('user', 'id name email role').populate('car');
         res.json(bookings);
     } catch (error) {
         next(error);

@@ -21,7 +21,7 @@ class HomeScreen extends StatelessWidget {
         elevation: 0,
       ),
       drawer: Drawer(
-        child: Column(
+        child: Obx(() => Column(
           children: [
             DrawerHeader(
               decoration: BoxDecoration(color: Colors.blue.shade900),
@@ -69,7 +69,7 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
           ],
-        ),
+        )),
       ),
       body: Obx(() {
         if (_carController.isLoading.value) {
